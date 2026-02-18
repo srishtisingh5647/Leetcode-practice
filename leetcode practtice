@@ -1,0 +1,102 @@
+# 1️⃣ Two Sum (Easy)
+def twoSum(nums, target):
+    num_map = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in num_map:
+            return [num_map[complement], i]
+        num_map[num] = i
+
+
+# 2️⃣ Valid Parentheses (Easy)
+def isValid(s):
+    stack = []
+    mapping = {')': '(', '}': '{', ']': '['}
+    
+    for char in s:
+        if char in mapping:
+            top = stack.pop() if stack else '#'
+            if mapping[char] != top:
+                return False
+        else:
+            stack.append(char)
+    
+    return not stack
+
+
+# 3️⃣ Best Time to Buy and Sell Stock (Easy)
+def maxProfit(prices):
+    min_price = float('inf')
+    max_profit = 0
+    
+    for price in prices:
+        if price < min_price:
+            min_price = price
+        else:
+            max_profit = max(max_profit, price - min_price)
+    
+    return max_profit
+
+
+# 4️⃣ Binary Search (Easy)
+def search(nums, target):
+    left, right = 0, len(nums) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+
+
+# 5️⃣ Merge Two Sorted Lists (Easy)
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def mergeTwoLists(list1, list2):
+    dummy = ListNode()
+    current = dummy
+    
+    while list1 and list2:
+        if list1.val < list2.val:
+            current.next = list1
+            list1 = list1.next
+        else:
+            current.next = list2
+            list2 = list2.next
+        
+        current = current.next
+    
+    current.next = list1 if list1 else list2
+    return dummy.next
+
+
+# 6️⃣ Maximum Subarray (Medium)
+def maxSubArray(nums):
+    current_sum = max_sum = nums[0]
+    
+    for num in nums[1:]:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+    
+    return max_sum
+
+
+# 7️⃣ Climbing Stairs (Easy)
+def climbStairs(n):
+    if n <= 2:
+        return n
+    
+    first, second = 1, 2
+    for _ in range(3, n + 1):
+        first, second = second, first + second
+    
+    return second
